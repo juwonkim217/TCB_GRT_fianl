@@ -43,6 +43,14 @@ TCB 본딩 헤드, 시편 가열, 접촉 기반 하중, 냉각, GRT 프로브와
 | [`CHANGELOG.md`](./CHANGELOG.md) | v3.0 → v4.0 개선 기록 |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 팀원 협업, Issue/PR 안내 |
 
+## GitHub Actions 자동 검증
+
+- [자동 시험 실행 기록](./actions/workflows/validate.yml) — `.github/workflows/validate.yml`을 이용해 `main`에 Push하거나 Pull Request를 만들 때 Playwright/Chromium 테스트를 자동 실행합니다.
+- [GitHub Actions 실행 화면](https://github.com/juwonkim217/TCB_GRT_fianl/actions)에서 초록색 체크 표시를 확인하세요.
+- 자동 시험은 WebGL 비활성인 **교육용 기능 검증**이며, 실사용자 브라우저의 3D 형상 표시와 충돌 검증은 별도로 필요합니다.
+- 실행이 끝나면 해당 작업의 `Artifacts`에서 시험 JSON 및 캡처 이미지를 확인할 수 있습니다.
+- 팀원 협업 방식은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고하세요.
+
 ## 검증 및 재현성
 
 `validation/test_v4.py`는 Playwright 및 Chromium 환경에서 실행했던 스크립트입니다. 기존 결과는 **23개 PASS**였으나 WebGL이 비활성화되어 있었고, 실제 CAD 충돌, 3D 렌더링, 장비 성능 또는 실측 GRT를 인증하지 않습니다. 스크립트의 Chromium 경로는 `/usr/bin/chromium`이므로 Windows에서는 로컬 환경에 맞게 수정해야 할 수 있습니다.
