@@ -1,51 +1,63 @@
 # TCB–GRT 교육용 Research Lab v4.0
 
-Educational Thermocompression Bonding (TCB) and Gate Resistance Thermometry (GRT) digital-twin simulator for GaN-on-Si CMOS integration.
+**Educational Thermocompression Bonding (TCB) + Gate Resistance Thermometry (GRT) Digital Twin for GaN-on-Si CMOS Integration**
 
-## Run
+TCB 본딩 헤드, 시편 가열, 접촉 기반 하중, 냉각, GRT 프로브와 온도 Calibration을 시각적으로 설명하는 교육용 시뮬레이터입니다.
 
-Download `TCB_GRT_Final_v4.0.html` and open it with Chrome or Edge. The standalone HTML embeds Plotly and CAD meshes; a 2D fallback is available without WebGL.
+## 실행 / Launch
 
-## Features
+- **[v4.0 시뮬레이터 HTML 다운로드](./TCB_GRT_Final_v4.0.html)** — Chrome 또는 Edge에서 열면 됩니다. 별도 설치 불필요
+- **웹 실행 주소(배포 후)**: https://juwonkim217.github.io/TCB_GRT_fianl/
+- GitHub Pages 활성화 전에는 위 웹 주소가 작동하지 않을 수 있습니다. 저장소의 `Settings → Pages → Deploy from a branch → main → /(root) → Save` 설정이 필요합니다.
+- `index.html`은 최종 시뮬레이터로 자동 이동하는 시작 페이지입니다. 원본 `TCB_GRT_Final_v4.0.html`과 함께 유지하세요.
+- HTML에는 Plotly/CAD 메쉬가 내장되어 있습니다. WebGL이 어려우면 2D 대체 화면이 표시됩니다.
 
-- Contact-based bonding-head force model; separate heater/sample temperatures; bonding, cooling, probe-access interlocks; process CSV export.
-- Full lookup of **27 precomputed FEA cases** (temperature × force × dwell time), with variable-wise comparisons, displacement, stress and warpage indicators. **No new FEA is solved in-browser**.
-- GRT Thermal Lab: modeled temperature calibration at 50, 75, 100 and 125°C, self-heating power sweep and effective thermal-resistance estimation.
-- **GRT Regression Lab**: paste two-column T–Rg and P–Rg series for samples A and B (at least 3 points each); OLS slope, R², thermal resistance, width normalization, ΔT and CSV export. Synthetic example data are explicitly labeled as such.
-- An assumed correction k may be multiplied, divided or omitted for each series. The k = W/(W + 38 µm) correction is hypothetical, not experimentally validated.
+## 주요 기능
 
-## Suggested walkthrough
+- 본딩 팁 접촉 이전 하중 0 N, 접촉 후 등가 강성에 따른 하중 상승, 유효 접촉 압력 표시
+- 히터 및 시편 온도 분리, 공정 이력 그래프/CSV, 냉각 및 GRT 프로브 접근 인터록
+- **FEA 27개 사전 계산 조건(온도 × 하중 × 시간)** 조회, 변수별 비교, Warpage peak-to-valley / 평균 von Mises 응력 표시; 새 FEA 해석이나 보간은 하지 않음
+- **GRT Thermal Lab**: 50→75→100→125°C 가상 Calibration 가열·안정화·저항 샘플, Power sweep, 유효 열저항 계산
+- **GRT Regression Lab**: A/B 소자 각각의 `T,Rg`, `P,Rg` 데이터 붙여넣기, OLS 기울기·R²·열저항·비교 그래프·CSV 출력. 합성 예제 데이터는 실측이 아님
+- 회귀 계수 보정 선택(곱하기 / 나누기 / 미적용). `W/(W+38 µm)` 보정은 아직 검증되지 않은 가정
 
-1. Set temperature 300°C, force 30 N, dwell 5 s, effective contact area 100 mm².
-2. Run the process and check heater/sample temperatures, head contact and force, cooling and probe-access logic.
-3. Export the process CSV.
-4. In GRT Thermal Lab choose gate width 100 µm and run Calibration → Power sweep → Rth extraction.
-5. In FEA compare force 10/30/50 N while holding temperature and time fixed.
-6. In Regression Lab load a synthetic example or paste your own authorized experimental measurements, then analyze and export CSV.
+## 권장 시연 절차
 
-## Files
+1. `T = 300°C`, `F = 30 N`, `t_b = 5 s`, 유효 접촉면적 `A = 100 mm²` 입력
+2. 공정 실행 → 예열, 접촉, 가압, 유지, 냉각, 헤드 상승, 프로브 접근을 확인
+3. 공정 CSV 다운로드, FEA 하중 10/30/50 N 조건 비교
+4. GRT Thermal Lab의 Calibration → Power sweep → 열저항 추출
+5. Regression Lab에서 제공된 **합성 예제** 또는 사용 권한을 확인한 데이터로 분석 후 결과 CSV 출력
 
-- `TCB_GRT_Final_v4.0.html`: standalone simulator
-- `analysis/3D_FEA_27_cases.csv`: precomputed specimen-analysis results
-- `cad/TCB_GRT_3D_CAD_Assembly.step`: CAD geometry
-- `validation/test_v4.py`: Playwright/Chromium browser test
-- `validation/test_results_v4.json`: 23 prior successful checks
-- `validation/preview_regression.png`: UI screenshot
-- `CHANGELOG.md`: project updates
+## Repository 파일 구성 (현재 실제 경로)
 
-## Validation
+| 파일 | 내용 |
+| --- | --- |
+| [`index.html`](./index.html) | GitHub Pages 시작 페이지 |
+| [`TCB_GRT_Final_v4.0.html`](./TCB_GRT_Final_v4.0.html) | 통합 HTML 시뮬레이터 |
+| [`TCB_GRT_3D_CAD_Assembly.step`](./TCB_GRT_3D_CAD_Assembly.step) | 실제 CAD STEP 형상 |
+| [`preview_regression.png`](./preview_regression.png) | GRT 회귀분석 화면 |
+| [`analysis/3D_FEA_27_cases.csv`](./analysis/3D_FEA_27_cases.csv) | 기존 27개 FEA 결과 |
+| [`validation/test_v4.py`](./validation/test_v4.py) | Playwright/Chromium 자동 테스트 |
+| [`validation/test_results_v4.json`](./validation/test_results_v4.json) | 23개 과거 자동 점검 결과 |
+| [`CHANGELOG.md`](./CHANGELOG.md) | v3.0 → v4.0 개선 기록 |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 팀원 협업, Issue/PR 안내 |
 
-The 23 checks reported in `validation/test_results_v4.json` passed in a Chromium + Playwright environment with WebGL disabled, by loading the HTML into a browser page. This does **not** verify real 3D rendering, hardware actuation or experimental measurement. The included test script uses `/usr/bin/chromium` and may need path changes on Windows.
+## 검증 및 재현성
 
-## Physical assumptions and limitations
+`validation/test_v4.py`는 Playwright 및 Chromium 환경에서 실행했던 스크립트입니다. 기존 결과는 **23개 PASS**였으나 WebGL이 비활성화되어 있었고, 실제 CAD 충돌, 3D 렌더링, 장비 성능 또는 실측 GRT를 인증하지 않습니다. 스크립트의 Chromium 경로는 `/usr/bin/chromium`이므로 Windows에서는 로컬 환경에 맞게 수정해야 할 수 있습니다.
 
-- Educational control/thermal/mechanical model only, **not** connected to actual heater, load cell, machine or GRT instrumentation.
-- The built-in calibration and power-sweep resistance values are **synthetic reconstructions using regression coefficients from a separate HEMT dataset**, not measurements on the simulated bonded specimen.
-- Effective Rth = (dRg/dP)/(dRg/dT) assumes consistent corrections and linearity and does not equal the maximum channel temperature.
-- The precomputed FEA results describe a simplified bilayer specimen, not a full machine/contact/bond-layer analysis; mesh convergence and residual warpage require further validation.
-- Demonstration interlocks and timing are **not certified operational limits**.
-- Verify laboratory permissions before publishing nonpublic experimental datasets or research files.
+## 중요: 모델과 실측의 구분
 
-## Video
+- 장비 및 온도 모델은 **교육용 가상 시뮬레이션**입니다. 히터/로드셀/정밀 계측기를 실제 구동하지 않습니다.
+- 내부 GRT Calibration 및 Power-sweep 샘플은 **다른 HEMT 데이터에서 얻은 회귀계수로 생성한 synthetic 데이터**입니다. 이 장비에서 본딩된 소자의 측정이 아닙니다.
+- `Rth,eff ≈ (dRg/dP)/(dRg/dT)`는 동일한 저항 보정과 선형성 등을 전제하며, 최고 채널 온도의 직접 측정은 아닙니다.
+- FEA는 단순 bilayer 시편의 기존 결과입니다. 실제 접촉층, 기구 전체의 열·구조 연성, 메쉬 수렴 검증 및 잔류 warpage는 포함하지 않습니다.
+- 40°C 프로브 접근, 400°C 과온 주입 및 동적 가열/냉각 시간은 **교육용 가정**으로 실제 안전 레시피가 아닙니다.
+- 공유 전에 팀원과 연구실 자료의 공개 권한을 확인하세요.
 
-Add the final narrated demonstration video URL here once available.
+## 영상 및 팀 프로젝트
+
+완성된 시연 영상의 공유 URL을 확정하면 여기에 연결할 수 있습니다.
+
+공동작업자는 `Settings → Collaborators and teams` 또는 `Settings → Collaborators`에서 초대할 수 있습니다. 협업 방식은 [CONTRIBUTING.md](./CONTRIBUTING.md)에서 확인하세요.
