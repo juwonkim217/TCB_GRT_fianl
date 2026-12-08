@@ -1,0 +1,94 @@
+[
+  {
+    "test": "정상 입력 허용",
+    "pass": true
+  },
+  {
+    "test": "범위 초과 차단",
+    "pass": true
+  },
+  {
+    "test": "접촉 전 하중 0",
+    "pass": true
+  },
+  {
+    "test": "접촉 후 하중 증가",
+    "pass": true
+  },
+  {
+    "test": "가압 중 접근 차단",
+    "pass": true
+  },
+  {
+    "test": "냉각 후 접근 허용",
+    "pass": true
+  },
+  {
+    "test": "과온 접근 차단",
+    "pass": true
+  },
+  {
+    "test": "잔류하중 접근 차단",
+    "pass": true
+  },
+  {
+    "test": "정지 상태 접근 차단",
+    "pass": true
+  },
+  {
+    "test": "헤드 미후퇴 차단",
+    "pass": true
+  },
+  {
+    "test": "예열 시 히터가 시편보다 먼저 상승",
+    "pass": true
+  },
+  {
+    "test": "27 unique FEA combinations",
+    "pass": true
+  },
+  {
+    "test": "arbitrary FEA slice",
+    "pass": true
+  },
+  {
+    "test": "synthetic example marked",
+    "pass": true
+  },
+  {
+    "test": "Rth comparison 1.5x",
+    "pass": true
+  },
+  {
+    "test": "same correction cancels",
+    "pass": true
+  },
+  {
+    "test": "analysis CSV export",
+    "pass": true
+  },
+  {
+    "test": "invalid repeated x rejected",
+    "pass": true
+  },
+  {
+    "test": "process completes",
+    "pass": true
+  },
+  {
+    "test": "calibration four samples",
+    "pass": true
+  },
+  {
+    "test": "legacy Rth preserved",
+    "pass": true
+  },
+  {
+    "test": "adjustable ratio",
+    "pass": true
+  },
+  {
+    "test": "no JavaScript runtime errors",
+    "pass": true
+  }
+]
