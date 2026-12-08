@@ -1,11 +1,12 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import shutil
 import json
 root=Path(__file__).resolve().parents[1]; results=[]
 def check(name, ok):
     results.append({'test':name,'pass':bool(ok)}); print('PASS' if ok else 'FAIL',name,flush=True)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-webgl'])
+    b=pw.chromium.launch(executable_path=shutil.which('chromium') or pw.chromium.executable_path,headless=True,args=['--no-sandbox','--disable-webgl'])
     page=b.new_page(viewport={'width':1450,'height':1000},accept_downloads=True); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_content((root/'TCB_GRT_Final_v4.0.html').read_text(),wait_until='load',timeout=30000)
     for name,v in page.evaluate('TCBControl.tests()'):check(name,v)
